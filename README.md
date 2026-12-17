@@ -16,11 +16,10 @@ grandma:
 > while grown men lose to a teenager named Potato.
 
 Output: `/output/entry.txt`, 117 chars (gate: UTF-8, 1-200 chars, at
-most 25 words; falls back to `./output/entry.txt` when `/output` is not
-writable). No dependencies, no network.
+most 25 words; falls back to `./output/entry.txt` when `/output` is
+not writable). No dependencies, no network.
 
 Run: `python3 -P -s main.py`
 
-Candidate generation (25 lines), judge-criteria scoring sliced by
-criterion, head-to-head finalists and the 5-pass edit: see
-`CANDIDATES.md`.
+Candidate generation, judge-criteria scoring sliced by criterion,
+head-to-head finalists and the 5-pass edit: see `CANDIDATES.md`.
