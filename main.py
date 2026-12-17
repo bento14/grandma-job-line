@@ -1,36 +1,43 @@
-"""Explain Your Job to Grandma in One Line — entry for make.fun.
+"""Explain Your Job to Grandma in One Line -- make.fun entry.
 
 Writes one sentence (at most 25 words) explaining a modern job to a
-grandma to /output/entry.txt (falling back to ./output/entry.txt when
-/output is not writable). No dependencies, no network.
+grandma into /output/entry.txt, falling back to ./output/entry.txt
+when /output is not writable. Standard library only, no network.
 """
 
 import os
 import sys
 
-# Second editing pass (5-pass edit, see CANDIDATES.md): the draft above
-# the cap (201 chars, 32 words, jargon "esports") cut to 20 words —
-# job in plain words, the actual shout quoted, twist ("named Potato")
-# as the last words.
+# Second pass (copywriter 5-pass edit + eval-frameworks head-to-head):
+# the bingo draft ran 143 chars / 26 words, over the 25-word cap, and
+# the bingo comparison (criterion 3, relatable) cost words that blunted
+# the laugh (criterion 2, ranked higher). Cut bingo, keep the paid-job
+# absurdity up front, the actual shout quoted, grown men vs teenager
+# contrast, and the twist "named Potato" as the final words:
+# 117 chars, 20 words, one sentence, no jargon.
 LINE = (
     'Grandma, I coach video-game players for money: I shout "behind '
     'you!" while grown men lose to a teenager named Potato.'
 )
 
 
-def main() -> None:
-    for out_dir in ("/output", os.path.join(os.getcwd(), "output")):
+def write_entry() -> str:
+    for folder in ("/output", os.path.join(os.getcwd(), "output")):
         try:
-            os.makedirs(out_dir, exist_ok=True)
-            path = os.path.join(out_dir, "entry.txt")
-            with open(path, "w", encoding="utf-8") as fh:
-                fh.write(LINE)
-            print(f"wrote {path} ({len(LINE)} chars, {len(LINE.split())} words)")
-            print(LINE)
-            return
+            os.makedirs(folder, exist_ok=True)
+            target = os.path.join(folder, "entry.txt")
+            with open(target, "w", encoding="utf-8") as handle:
+                handle.write(LINE)
+            return target
         except OSError:
             continue
-    sys.exit("could not write entry.txt to /output or ./output")
+    raise SystemExit("could not write entry.txt anywhere")
+
+
+def main() -> None:
+    path = write_entry()
+    print(f"wrote {path}: {len(LINE)} chars, {len(LINE.split())} words")
+    print(LINE)
 
 
 if __name__ == "__main__":
